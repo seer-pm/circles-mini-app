@@ -131,7 +131,7 @@ export const MarketPage: React.FC = () => {
                 </a>
               </div>
               <div className="h-4 w-px bg-border-muted" />
-              <div className="flex items-center gap-3 pl-8">
+              {/* <div className="flex items-center gap-3 pl-8">
                 <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-text-secondary font-mono">
                   View on Seer
                 </span>
@@ -146,7 +146,7 @@ export const MarketPage: React.FC = () => {
                     open_in_new
                   </span>
                 </a>
-              </div>
+              </div> */}
             </div>
           </div>
         </section>
