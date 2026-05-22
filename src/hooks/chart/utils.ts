@@ -145,7 +145,10 @@ function getGenericMarketData(
         const poolHourDatas = poolHourDatasSets[tokenIndex];
         const poolHourTimestamps = poolHourDatas.map((x) => x.periodStartUnix);
         const poolHourDataIndex = findClosestLessThanOrEqualToTimestamp(poolHourTimestamps, timestamp);
-        let { token0Price = '0', token1Price = '0', sqrtPrice } = poolHourDatas[poolHourDataIndex] ?? {};
+        const hourData = poolHourDatas[poolHourDataIndex] ?? {};
+        let token0Price = hourData.token0Price ?? '0';
+        let token1Price = hourData.token1Price ?? '0';
+        const sqrtPrice = hourData.sqrtPrice;
 
         if (token0Price === '0' && token1Price === '0' && sqrtPrice && sqrtPrice !== '0') {
           const { token0Price: _token0Price, token1Price: _token1Price } =
@@ -220,7 +223,10 @@ async function getFutarchyMarketData(
         const poolHourDatas = poolHourDatasSets[tokenIndex];
         const poolHourTimestamps = poolHourDatas.map((x) => x.periodStartUnix);
         const poolHourDataIndex = findClosestLessThanOrEqualToTimestamp(poolHourTimestamps, timestamp);
-        let { token0Price = '0', token1Price = '0', sqrtPrice } = poolHourDatas[poolHourDataIndex] ?? {};
+        const hourData = poolHourDatas[poolHourDataIndex] ?? {};
+        let token0Price = hourData.token0Price ?? '0';
+        let token1Price = hourData.token1Price ?? '0';
+        const sqrtPrice = hourData.sqrtPrice;
 
         if (token0Price === '0' && token1Price === '0' && sqrtPrice && sqrtPrice !== '0') {
           const { token0Price: _token0Price, token1Price: _token1Price } =

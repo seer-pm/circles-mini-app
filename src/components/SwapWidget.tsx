@@ -12,7 +12,6 @@ import {
 import {
   useMarket,
   useMarketHasLiquidity,
-  useMissingTradeApproval,
   useQuoteTrade,
   useTokenBalance,
   useTokenInfo,
@@ -202,27 +201,22 @@ export function SwapWidget({
     ? isSeerCredits(market.chainId, selectedCollateral.address)
     : false;
 
-  const {
-    data: missingApprovals = [],
-    isLoading: isApprovalLoading,
-  } = useMissingTradeApproval(account, quoteData?.trade);
-
-  const needsTokenApproval =
-    !isSeerCreditsCollateral && missingApprovals.length > 0;
-
   const approveTokensMutation = useApproveTokens(toastifyTx);
 
-  const { tradeTokens } = useTrade(
+  const { tradeTokens, approvals: { data: missingApprovals = [], isLoading: isApprovalLoading } } = useTrade(
     account,
     quoteData?.trade,
     isSeerCreditsCollateral,
     () => {
       setAmount('');
     },
-    false,
+    true,
     toastify,
     toastifyTx
   );
+
+  const needsTokenApproval =
+  !isSeerCreditsCollateral && missingApprovals.length > 0;
 
   const executeTrade = tradeTokens.mutateAsync;
   const isTradePending = tradeTokens.isPending;

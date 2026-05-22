@@ -67,18 +67,15 @@ export const MarketOutcomes: React.FC<MarketOutcomesProps> = ({
   className = '',
   market,
 }: MarketOutcomesProps) => {
-  const wrapped = market.wrappedTokens ?? [];
-  const rawOutcomes = market.outcomes ?? [];
-  const odds = market.odds ?? [];
-
-  const outcomes = React.useMemo(
-    () =>
-      wrapped.map((_, i) => ({
-        label: typeof rawOutcomes[i] === 'string' ? (rawOutcomes[i] as string) : `Outcome ${i + 1}`,
-        odds: odds[i] ?? 0,
-      })),
-    [wrapped, rawOutcomes, odds]
-  );
+  const outcomes = React.useMemo(() => {
+    const wrapped = market.wrappedTokens ?? [];
+    const rawOutcomes = market.outcomes ?? [];
+    const odds = market.odds ?? [];
+    return wrapped.map((_, i) => ({
+      label: typeof rawOutcomes[i] === 'string' ? (rawOutcomes[i] as string) : `Outcome ${i + 1}`,
+      odds: odds[i] ?? 0,
+    }));
+  }, [market.wrappedTokens, market.outcomes, market.odds]);
 
   return (
     <section

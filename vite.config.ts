@@ -4,6 +4,10 @@ import react from '@vitejs/plugin-react';
 import checker from 'vite-plugin-checker';
 
 export default defineConfig({
+  server: {
+    host: true,
+    allowedHosts: ['.ngrok-free.app', '.ngrok.io'],
+  },
   plugins: [
     react(),
     checker({

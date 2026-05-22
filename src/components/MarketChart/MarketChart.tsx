@@ -173,7 +173,6 @@ function LightweightChart({
   const accentColor = '#999';
   const gridLinesColor = '#e5e5e5';
   const chartContainerRef = useRef<HTMLDivElement>(null);
-  const visibleKey = Array.from(visibleOutcomes).join(',');
 
   useEffect(() => {
     if (!chartContainerRef.current) return;
@@ -275,7 +274,7 @@ function LightweightChart({
       window.removeEventListener('resize', handleResize);
       chart.remove();
     };
-  }, [series, visibleKey, market.type]);
+  }, [series, visibleOutcomes, market.type]);
 
   return (
     <div className="mt-2 flex size-full flex-col px-[10px] relative">

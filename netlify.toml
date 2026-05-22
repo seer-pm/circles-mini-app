@@ -1,0 +1,18 @@
+# Netlify deploy — Vite + React SPA (Circles mini-app)
+# Set env vars in Site settings → Environment variables:
+#   VITE_REOWN_PROJECT_ID (optional, ConnectKit in standalone dev)
+#   VITE_GNOSIS_RPC_URL (optional)
+
+[build]
+  command = "yarn build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  YARN_VERSION = "1.22.22"
+
+# SPA client-side routing (also in public/_redirects, copied to dist/)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -5,25 +5,28 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { WagmiProvider } from 'wagmi';
 import { Buffer } from 'buffer';
 import { ToastContainer } from 'react-toastify';
-import { ConnectKitProvider } from 'connectkit';
 import App from './App';
+import { AppProviders } from './AppProviders';
+import { configureSeerSdk } from './config/seer';
 import { wagmiConfig } from './config/wagmi';
 import './index.css';
 import 'react-toastify/dist/ReactToastify.css';
 
+configureSeerSdk();
+
 const queryClient = new QueryClient();
 
-// ensure Buffer exists on globalThis for deps that expect it
-(globalThis as any).Buffer = (globalThis as any).Buffer || Buffer;
+(globalThis as { Buffer?: typeof Buffer }).Buffer =
+  (globalThis as { Buffer?: typeof Buffer }).Buffer || Buffer;
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <WagmiProvider config={wagmiConfig}>
       <QueryClientProvider client={queryClient}>
-        <ConnectKitProvider>
+        <AppProviders>
           <App />
           <ToastContainer />
-        </ConnectKitProvider>
+        </AppProviders>
       </QueryClientProvider>
     </WagmiProvider>
   </StrictMode>

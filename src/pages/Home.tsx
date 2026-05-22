@@ -37,10 +37,10 @@ export const Home: React.FC = () => {
           <div className="flex flex-col gap-4">
             <div className="max-w-2xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-black tracking-[-0.04em] leading-[1.1] text-text-main uppercase">
-                Decentralized Prediction Markets
+                Circles Prediction Markets
               </h1>
               <p className="mt-4 text-sm text-text-secondary max-w-xl mx-auto">
-                Trade on real-world outcomes with on-chain markets — live odds shaped by participants, not headlines.
+                Trade on real-world outcomes with on-chain markets collateralized in Circles CRC (s-gCRC).
               </p>
             </div>
             <div className="flex w-full items-center justify-between gap-4 mt-6 text-[11px] font-bold uppercase tracking-[0.18em] text-text-secondary">

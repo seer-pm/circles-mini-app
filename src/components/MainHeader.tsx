@@ -1,18 +1,7 @@
 import * as React from 'react';
 import { Link } from 'react-router-dom';
-import { ConnectKitButton } from 'connectkit';
-
-export const HEADER_CONFIG = {
-  badge: 'National',
-  title: 'Seer',
-  titleHighlight: 'Template',
-  titleSuffix: '',
-  connectWalletLabel: 'Connect Wallet',
-};
-
-function truncateAddress(address: string, chars = 6): string {
-  return `${address.slice(0, chars)}...${address.slice(-4)}`;
-}
+import { APP_CONFIG } from '../config/app';
+import { WalletButton } from './WalletButton';
 
 export interface MainHeaderProps {
   readonly className?: string;
@@ -35,42 +24,14 @@ export const MainHeader: React.FC<MainHeaderProps> = ({ className = '' }) => {
               </span>
             </div>
             <span className="text-xl font-extrabold tracking-tighter text-text-main uppercase">
-              {HEADER_CONFIG.title}{' '}
+              {APP_CONFIG.shortName}{' '}
               <span className="text-primary-aquamarine font-light">
-                {HEADER_CONFIG.titleHighlight}
+                {APP_CONFIG.titleHighlight}
               </span>
-              {HEADER_CONFIG.titleSuffix ? (
-                <span className="text-text-secondary"> {HEADER_CONFIG.titleSuffix}</span>
-              ) : null}
             </span>
           </Link>
         </div>
-        <ConnectKitButton.Custom>
-          {({
-            isConnected,
-            address,
-            show,
-          }: {
-            isConnected: boolean;
-            address?: string;
-            show?: () => void;
-          }) => (
-            <button
-              type="button"
-              onClick={() => show?.()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-text-main text-surface border border-text-main rounded-none text-[11px] font-bold uppercase tracking-[0.16em] hover:bg-surface hover:text-text-main transition-colors group"
-            >
-              <span className="material-symbols-outlined text-primary-aquamarine text-[20px] group-hover:scale-110 transition-transform">
-                account_balance_wallet
-              </span>
-              <span>
-                {isConnected && address
-                  ? truncateAddress(address)
-                  : HEADER_CONFIG.connectWalletLabel}
-              </span>
-            </button>
-          )}
-        </ConnectKitButton.Custom>
+        <WalletButton />
       </div>
     </header>
   );

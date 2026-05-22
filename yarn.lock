@@ -2,6 +2,117 @@
 # yarn lockfile v1
 
 
+"@aboutcircles/miniapp-sdk@^0.1.32":
+  version "0.1.32"
+  resolved "https://registry.yarnpkg.com/@aboutcircles/miniapp-sdk/-/miniapp-sdk-0.1.32.tgz#6d153e153d483235b0dfd92a5f4642ee563d31af"
+  integrity sha512-/zdCKKIW5Mb4lCdQyhig1avj8GS17k6ErY9vV1lgOoIamJNk5/F3u3RrPuaTOafu14XRB7eTCF8/s5zaPhrzhA==
+
+"@aboutcircles/sdk-abis@*":
+  version "0.1.32"
+  resolved "https://registry.yarnpkg.com/@aboutcircles/sdk-abis/-/sdk-abis-0.1.32.tgz#4fceeb95a822f394a08c9af7c771d24b5525cb68"
+  integrity sha512-9yfce90pT7wzGf3Bx3LJVCVlfEv8WWn65uH2UL/MxQv4vg8UEgp5vb204nTLpMkQMwki6hclgI8bMryJsbfewA==
+  dependencies:
+    abitype "^1.1.1"
+
+"@aboutcircles/sdk-core@*":
+  version "0.1.32"
+  resolved "https://registry.yarnpkg.com/@aboutcircles/sdk-core/-/sdk-core-0.1.32.tgz#ab931992e6ea69c72851f33a0aa23997978a7a9b"
+  integrity sha512-fAdyele/yuK7KD3dLUzSKycDoNPtvvhu/3hqKwEJoU+SOVphxg5y1DEDvkhdRqBZ5qa198zdIvfQ0rDSvy/V7w==
+  dependencies:
+    "@aboutcircles/sdk-abis" "*"
+    "@aboutcircles/sdk-types" "*"
+    "@aboutcircles/sdk-utils" "*"
+    abitype "^1.1.1"
+
+"@aboutcircles/sdk-invitations@*":
+  version "0.1.32"
+  resolved "https://registry.yarnpkg.com/@aboutcircles/sdk-invitations/-/sdk-invitations-0.1.32.tgz#23dbec101fb1814093d7574f74ec0539f2d89c82"
+  integrity sha512-67+fSSR8AhojvFsAi9PrH10E+C+9Ix0u1+gN47g0VjvegdbUgUqNqK9GAPFPvqFOhjrc/GvIalmP7nwcXvGW3g==
+  dependencies:
+    "@aboutcircles/sdk-core" "*"
+    "@aboutcircles/sdk-rpc" "*"
+    "@aboutcircles/sdk-transfers" "*"
+    "@aboutcircles/sdk-types" "*"
+    "@aboutcircles/sdk-utils" "*"
+
+"@aboutcircles/sdk-pathfinder@*":
+  version "0.1.32"
+  resolved "https://registry.yarnpkg.com/@aboutcircles/sdk-pathfinder/-/sdk-pathfinder-0.1.32.tgz#e99264b795596c0e86c8db451ea42c4faa47e9c6"
+  integrity sha512-aOpPg9fX7HeTKwMBX9pTXtQEptkNCRLn9lU8OjcfncSBRFaOBaLRwnfcKf/uz+J1OXMwZydGXpM6PB/bJMgAhA==
+  dependencies:
+    "@aboutcircles/sdk-rpc" "*"
+    "@aboutcircles/sdk-types" "*"
+    "@aboutcircles/sdk-utils" "*"
+
+"@aboutcircles/sdk-profiles@*":
+  version "0.1.32"
+  resolved "https://registry.yarnpkg.com/@aboutcircles/sdk-profiles/-/sdk-profiles-0.1.32.tgz#31ebd968e2aa97c068a6731b92ffaca7c7872955"
+  integrity sha512-qbTh493XvNVdSIcedcTlTU8bKE5rC+CkN+iGECVHqtH1OIIxoACkM4AdHXhMpP8QlAMGHtFQ9fW4yqBDK8lUDQ==
+  dependencies:
+    "@aboutcircles/sdk-types" "*"
+
+"@aboutcircles/sdk-rpc@*":
+  version "0.1.32"
+  resolved "https://registry.yarnpkg.com/@aboutcircles/sdk-rpc/-/sdk-rpc-0.1.32.tgz#5fea14af3abc24bdeb73b501366c82b305212a70"
+  integrity sha512-TCrymCudI9l0yfZR3aS1PSu4fZbiBQI4bdZ9LpRhym9c41Wsg/aoviEZO5MwZta7ZqroZ8yJBkdlMYFtgfpwOQ==
+  dependencies:
+    "@aboutcircles/sdk-types" "*"
+    "@aboutcircles/sdk-utils" "*"
+
+"@aboutcircles/sdk-runner@*":
+  version "0.1.32"
+  resolved "https://registry.yarnpkg.com/@aboutcircles/sdk-runner/-/sdk-runner-0.1.32.tgz#04de79bc42fef305ac409d4f35f0500c820f1153"
+  integrity sha512-ALhDCWxMPY8h+GHr0ZdkjHu28LdnxomxXp21QDKsZqP3JRgcN24KyQddg5lRLHs6SlB70+i+AXqNMjZqj4fT3w==
+  dependencies:
+    "@aboutcircles/sdk-types" "*"
+    "@safe-global/protocol-kit" "^5.1.1"
+    "@safe-global/safe-core-sdk-types" "^5.1.0"
+    viem "^2.38.0"
+
+"@aboutcircles/sdk-transfers@*":
+  version "0.1.32"
+  resolved "https://registry.yarnpkg.com/@aboutcircles/sdk-transfers/-/sdk-transfers-0.1.32.tgz#a89dca459f0687241ae1b6be7befad74007f707e"
+  integrity sha512-I+/Zf60W4P25L96hH5KM0wY5b1RhmUJMcUyPQoFsc+4qtwZ2sUuiaHWwzGuIubgUgV9JS8wNLy/SqHEpsWZ5cQ==
+  dependencies:
+    "@aboutcircles/sdk-core" "*"
+    "@aboutcircles/sdk-pathfinder" "*"
+    "@aboutcircles/sdk-rpc" "*"
+    "@aboutcircles/sdk-types" "*"
+    "@aboutcircles/sdk-utils" "*"
+
+"@aboutcircles/sdk-types@*":
+  version "0.1.32"
+  resolved "https://registry.yarnpkg.com/@aboutcircles/sdk-types/-/sdk-types-0.1.32.tgz#73d27ad24c9fd1dccc9343693ba53394c474a901"
+  integrity sha512-ASsZwYb4vrySqJ3il87oDviYw4tUzmbqUfeXPt4X8IFeTOYyR070eVEJ0tCGRhO6ccmvaq5N2H8unfI9xRf1ZA==
+  dependencies:
+    abitype "^1.1.1"
+
+"@aboutcircles/sdk-utils@*":
+  version "0.1.32"
+  resolved "https://registry.yarnpkg.com/@aboutcircles/sdk-utils/-/sdk-utils-0.1.32.tgz#eca68031b4654193bef972b6d6b024bbe2f4cb18"
+  integrity sha512-UVArCeZKQxWREge7ClAigqPhZtL6C7A18ENZ15kOdjPHoyNvFwZrCF9ynupwJ3gwjusoUMn8EBsfZ4YIbQpOGg==
+  dependencies:
+    "@aboutcircles/sdk-types" "*"
+    "@noble/curves" "^1.7.0"
+    "@noble/hashes" "^2.0.1"
+    multiformats "^13.4.1"
+
+"@aboutcircles/sdk@^0.1.32":
+  version "0.1.32"
+  resolved "https://registry.yarnpkg.com/@aboutcircles/sdk/-/sdk-0.1.32.tgz#f4723d8d64cc68e694eef97e01e97cfdfe4caac7"
+  integrity sha512-Izt8Utl3ZAB7uXWbCwUOsHBjO4m/nlQ9y1zQDRXJJ92mq4yaEgLd9/QAlOOmdM3GI3S+DsoVXZvJCfkN2C35qw==
+  dependencies:
+    "@aboutcircles/sdk-core" "*"
+    "@aboutcircles/sdk-invitations" "*"
+    "@aboutcircles/sdk-pathfinder" "*"
+    "@aboutcircles/sdk-profiles" "*"
+    "@aboutcircles/sdk-rpc" "*"
+    "@aboutcircles/sdk-runner" "*"
+    "@aboutcircles/sdk-transfers" "*"
+    "@aboutcircles/sdk-types" "*"
+    "@aboutcircles/sdk-utils" "*"
+    viem "^2.38.0"
+
 "@adraffy/ens-normalize@^1.11.0":
   version "1.11.1"
   resolved "https://registry.yarnpkg.com/@adraffy/ens-normalize/-/ens-normalize-1.11.1.tgz#6c2d657d4b2dfb37f8ea811dcb3e60843d4ac24a"
@@ -1077,7 +1188,7 @@
   dependencies:
     "@noble/hashes" "1.8.0"
 
-"@noble/curves@~1.9.0":
+"@noble/curves@^1.6.0", "@noble/curves@^1.7.0", "@noble/curves@~1.9.0":
   version "1.9.7"
   resolved "https://registry.yarnpkg.com/@noble/curves/-/curves-1.9.7.tgz#79d04b4758a43e4bca2cbdc62e7771352fa6b951"
   integrity sha512-gbKGcRUYIjA3/zCCNaWDciTMFI0dCkvou3TL8Zmy5Nc7sJ47a0jtOeZoTaMxkuqRo9cRhjOdZJXegxYE5FN/xw==
@@ -1093,6 +1204,11 @@
   version "1.8.0"
   resolved "https://registry.yarnpkg.com/@noble/hashes/-/hashes-1.8.0.tgz#cee43d801fcef9644b11b8194857695acd5f815a"
   integrity sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==
+
+"@noble/hashes@^2.0.1":
+  version "2.2.0"
+  resolved "https://registry.yarnpkg.com/@noble/hashes/-/hashes-2.2.0.tgz#22da1d16a469954fce877055d559900a6c73b63b"
+  integrity sha512-IYqDGiTXab6FniAgnSdZwgWbomxpy9FtYvLKs7wCUs2a8RkITG+DFGO1DM9cr+E3/RgADRpFjrKVaJ1z6sjtEg==
 
 "@nodelib/fs.scandir@2.1.5":
   version "2.1.5"
@@ -1137,6 +1253,22 @@
   dependencies:
     "@metamask/abi-utils" "^2.0.4"
     ethereum-cryptography "^3.0.0"
+
+"@peculiar/asn1-schema@^2.3.13":
+  version "2.7.0"
+  resolved "https://registry.yarnpkg.com/@peculiar/asn1-schema/-/asn1-schema-2.7.0.tgz#f2dcb25995ce7cac8687ba1039f043e5eff43820"
+  integrity sha512-W8ZfWzLmQnrcky+eh3tni4IozMdqBDiHWU0N+vve/UGjMaUs8c0L7A2oEdkBXS8rTpWDpK/aoI3DG/L/hxmxPg==
+  dependencies:
+    "@peculiar/utils" "^2.0.2"
+    asn1js "^3.0.6"
+    tslib "^2.8.1"
+
+"@peculiar/utils@^2.0.2":
+  version "2.0.3"
+  resolved "https://registry.yarnpkg.com/@peculiar/utils/-/utils-2.0.3.tgz#a27ca4c4b73652e110f19a7d16d664f458a5528e"
+  integrity sha512-+oL3HPFRIZ1St2K50lWCXiioIgSoxzz7R1J3uF6neO2yl1sgmpgY6XXJH4BdpoDkMWznQTeYF6oWNDZLCdQ4eQ==
+  dependencies:
+    tslib "^2.8.1"
 
 "@protobufjs/aspromise@^1.1.1", "@protobufjs/aspromise@^1.1.2":
   version "1.1.2"
@@ -1321,6 +1453,47 @@
   resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.59.0.tgz#4584a8a87b29188a4c1fe987a9fcf701e256d86c"
   integrity sha512-2HRCml6OztYXyJXAvdDXPKcawukWY2GpR5/nxKp4iBgiO3wcoEGkAaqctIbZcNB6KlUQBIqt8VYkNSj2397EfA==
 
+"@safe-global/protocol-kit@^5.1.1":
+  version "5.2.27"
+  resolved "https://registry.yarnpkg.com/@safe-global/protocol-kit/-/protocol-kit-5.2.27.tgz#5a8102393b925861e2145755ee32313c3c0826d7"
+  integrity sha512-J0o0qSJX2tGRQza41ffhT8JGldKDgmUan+v4xvigrcUuJZzHv6S2XzOtgzCsxLiJW8cpRMlhzXhZtiamlb863g==
+  dependencies:
+    "@safe-global/safe-deployments" "^1.37.55"
+    "@safe-global/safe-modules-deployments" "^2.2.25"
+    "@safe-global/types-kit" "^1.0.5"
+    abitype "^1.0.2"
+    semver "^7.6.3"
+    viem "^2.21.8"
+  optionalDependencies:
+    "@noble/curves" "^1.6.0"
+    "@peculiar/asn1-schema" "^2.3.13"
+
+"@safe-global/safe-core-sdk-types@^5.1.0":
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/@safe-global/safe-core-sdk-types/-/safe-core-sdk-types-5.1.0.tgz#af8d877b9af231242d023c7182f78ff4223bc3f4"
+  integrity sha512-UzXR4zWmVzux25FcIm4H049QhZZpVpIBL5HE+V0p5gHpArZROL+t24fZmsKUf403CtBxIJM5zZSVQL0nFJi+IQ==
+  dependencies:
+    abitype "^1.0.2"
+
+"@safe-global/safe-deployments@^1.37.55":
+  version "1.37.56"
+  resolved "https://registry.yarnpkg.com/@safe-global/safe-deployments/-/safe-deployments-1.37.56.tgz#8a13d2aed4d8bfb5ab8fcc105fec3025b45114e5"
+  integrity sha512-HF3ETre/KSP3nCOZ72XEbq5U56gOGgYLJ22LxOAnR8+YzMjzZ8cpnHpx5Z31Zt1xkUTGSCMi9XF950lJt6WbsQ==
+  dependencies:
+    semver "^7.6.2"
+
+"@safe-global/safe-modules-deployments@^2.2.25":
+  version "2.2.25"
+  resolved "https://registry.yarnpkg.com/@safe-global/safe-modules-deployments/-/safe-modules-deployments-2.2.25.tgz#d0942c5d4f854a7221bcbf82bc13e15269c6822a"
+  integrity sha512-KjgenKhBRyFHEfo8xlBgNzKAy25vrmGyCGZwTjIuA81yOSRJRe85GE5Yfg/FBKeeyHqR2dD1WPZr6c2Uqd6C/g==
+
+"@safe-global/types-kit@^1.0.5":
+  version "1.0.5"
+  resolved "https://registry.yarnpkg.com/@safe-global/types-kit/-/types-kit-1.0.5.tgz#c513c3887ed0d3906f3a8429c5762258346f4ec8"
+  integrity sha512-LcAsApV1MDEEymw3ealYjFEoD+PoruPG7Ggt6eF+LX++OGFowMQAS+zK2d5sRReqFjxwUJzMGlS48aQKlQpfZg==
+  dependencies:
+    abitype "^1.0.2"
+
 "@scure/base@^1.1.3", "@scure/base@~1.2.5":
   version "1.2.6"
   resolved "https://registry.yarnpkg.com/@scure/base/-/base-1.2.6.tgz#ca917184b8231394dd8847509c67a0be522e59f6"
@@ -1365,15 +1538,15 @@
     "@noble/hashes" "~1.8.0"
     "@scure/base" "~1.2.5"
 
-"@seer-pm/react@^0.0.11":
-  version "0.0.11"
-  resolved "https://registry.yarnpkg.com/@seer-pm/react/-/react-0.0.11.tgz#e0a574c0fe834791deb0146e1f6492ad1f511901"
-  integrity sha512-5GnJCBp7p2t04lcoVFPtjNII2c6QTUMcaEAtroYcA+Od5y08VgyEajVgkPPs/+Lh0dzs12vinFY1i5O+rtbdxA==
+"@seer-pm/react@^0.0.12":
+  version "0.0.12"
+  resolved "https://registry.yarnpkg.com/@seer-pm/react/-/react-0.0.12.tgz#381d3b7fd0fb28310c2464ea3ae035a8e7fc2987"
+  integrity sha512-6qECCRx4In4vJHe60JttfizOq2Yy7ePDMaGtPG2Dt+1WRWigRt1PYJ+C1cQsWnbNcgtA76dzjhOI+euoXWD0MQ==
 
-"@seer-pm/sdk@^0.0.13":
-  version "0.0.13"
-  resolved "https://registry.yarnpkg.com/@seer-pm/sdk/-/sdk-0.0.13.tgz#f96c7fba5512f0b0b4613252678d6b68208872f7"
-  integrity sha512-A5BHTIQVA2fj4ka9T2oWPj2Pk8BbcDTo9Z3ZxxVddZDbucRPiNpXFr2bOmsbq3NrCUv0nHZfag7aY/vdCV+P3g==
+"@seer-pm/sdk@^0.0.14":
+  version "0.0.14"
+  resolved "https://registry.yarnpkg.com/@seer-pm/sdk/-/sdk-0.0.14.tgz#94a55aada10ba6181633deb67b4440da6ac3e808"
+  integrity sha512-l6HJGf9vOONt9Acr5vScy2XjCKu7x0u84i3fIGE2AjkC4n+W9jr/Isj9xztdlh6qkwDwrKF5ChQN9F4rmzjsmQ==
   dependencies:
     "@cowprotocol/cow-sdk" "^5.3.2"
     "@swapr/sdk" "https://github.com/seer-pm/swapr-sdk#e4db9435d06604748cb51b3682025939e213c0af"
@@ -1859,6 +2032,11 @@ abitype@1.2.3, abitype@^1.2.3:
   resolved "https://registry.yarnpkg.com/abitype/-/abitype-1.2.3.tgz#bec3e09dea97d99ef6c719140bee663a329ad1f4"
   integrity sha512-Ofer5QUnuUdTFsBRwARMoWKOH1ND5ehwYhJ3OJ/BQO+StkwQjHw0XyVh4vDttzHB7QOFhPHa/o413PJ82gU/Tg==
 
+abitype@^1.0.2, abitype@^1.1.1:
+  version "1.2.4"
+  resolved "https://registry.yarnpkg.com/abitype/-/abitype-1.2.4.tgz#8aab72949bcad4107031862ae998e5bd20eec76e"
+  integrity sha512-dpKH+N27vRjarMVTFFkeY445VTKftzGWpL0FiT7xmVmzQRKazZexzC5uHG0f6XKsVLAuUlndnbGau6lRejClxg==
+
 acorn-jsx@^5.3.2:
   version "5.3.2"
   resolved "https://registry.yarnpkg.com/acorn-jsx/-/acorn-jsx-5.3.2.tgz#7ed5bb55908b3b2f1bc55c6af1653bada7f07937"
@@ -1933,6 +2111,15 @@ arrify@^1.0.1:
   version "1.0.1"
   resolved "https://registry.yarnpkg.com/arrify/-/arrify-1.0.1.tgz#898508da2226f380df904728456849c1501a4b0d"
   integrity sha512-3CYzex9M9FGQjCGMGyi6/31c8GJbgb0qGyrx5HWxPd0aCwh4cB2YjMb2Xf9UuoogrMrlO9cTqnB5rI5GHZTcUA==
+
+asn1js@^3.0.6:
+  version "3.0.10"
+  resolved "https://registry.yarnpkg.com/asn1js/-/asn1js-3.0.10.tgz#df26c874c8a8b41ca605efea47b2ad07551013dd"
+  integrity sha512-S2s3aOytiKdFRdulw2qPE51MzjzVOisppcVv7jVFR+Kw0kxwvFrDcYA0h7Ndqbmj0HkMIXYWaoj7fli8kgx1eg==
+  dependencies:
+    pvtsutils "^1.3.6"
+    pvutils "^1.1.5"
+    tslib "^2.8.1"
 
 assertion-error@^1.1.0:
   version "1.1.0"
@@ -3780,6 +3967,11 @@ multicodec@^3.0.1:
     uint8arrays "^3.0.0"
     varint "^6.0.0"
 
+multiformats@^13.4.1:
+  version "13.4.2"
+  resolved "https://registry.yarnpkg.com/multiformats/-/multiformats-13.4.2.tgz#309ee17d3946db9a6954cf6832aeb2b4b10dd0f3"
+  integrity sha512-eh6eHCrRi1+POZ3dA+Dq1C6jhP1GNtr9CRINMb67OKzqW9I5DUuZM/3jLPlzhgpGeiNUlEGEbkCYChXMCc/8DQ==
+
 multiformats@^9.4.2, multiformats@^9.6.4:
   version "9.9.0"
   resolved "https://registry.yarnpkg.com/multiformats/-/multiformats-9.9.0.tgz#c68354e7d21037a8f1f8833c8ccd68618e8f1d37"
@@ -3952,6 +4144,20 @@ ox@0.14.0:
   version "0.14.0"
   resolved "https://registry.yarnpkg.com/ox/-/ox-0.14.0.tgz#e9f58515dbcb95a74cd5017293380ddce700e401"
   integrity sha512-WLOB7IKnmI3Ol6RAqY7CJdZKl8QaI44LN91OGF1061YIeN6bL5IsFcdp7+oQShRyamE/8fW/CBRWhJAOzI35Dw==
+  dependencies:
+    "@adraffy/ens-normalize" "^1.11.0"
+    "@noble/ciphers" "^1.3.0"
+    "@noble/curves" "1.9.1"
+    "@noble/hashes" "^1.8.0"
+    "@scure/bip32" "^1.7.0"
+    "@scure/bip39" "^1.6.0"
+    abitype "^1.2.3"
+    eventemitter3 "5.0.1"
+
+ox@0.14.22:
+  version "0.14.22"
+  resolved "https://registry.yarnpkg.com/ox/-/ox-0.14.22.tgz#ec4bbb5cfbdb8fbd03ec23cfe0732263a7c14697"
+  integrity sha512-nb5msL8qWbPglhIfZbGJAfw3cqiJjFMiWmACt7kgyWtLib12tcctbHufMT9Hb0Lr6Pt4k9I3dbpueTpbhvbqvA==
   dependencies:
     "@adraffy/ens-normalize" "^1.11.0"
     "@noble/ciphers" "^1.3.0"
@@ -4172,6 +4378,18 @@ punycode@^2.1.0:
   version "2.3.1"
   resolved "https://registry.yarnpkg.com/punycode/-/punycode-2.3.1.tgz#027422e2faec0b25e1549c3e1bd8309b9133b6e5"
   integrity sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==
+
+pvtsutils@^1.3.6:
+  version "1.3.6"
+  resolved "https://registry.yarnpkg.com/pvtsutils/-/pvtsutils-1.3.6.tgz#ec46e34db7422b9e4fdc5490578c1883657d6001"
+  integrity sha512-PLgQXQ6H2FWCaeRak8vvk1GW462lMxB5s3Jm673N82zI4vqtVUPuZdffdZbPDFRoU8kAhItWFtPCWiPpp4/EDg==
+  dependencies:
+    tslib "^2.8.1"
+
+pvutils@^1.1.5:
+  version "1.1.5"
+  resolved "https://registry.yarnpkg.com/pvutils/-/pvutils-1.1.5.tgz#84b0dea4a5d670249aa9800511804ee0b7c2809c"
+  integrity sha512-KTqnxsgGiQ6ZAzZCVlJH5eOjSnvlyEgx1m8bkRJfOhmGRqfo5KLvmAlACQkrjEtOQ4B7wF9TdSLIs9O90MX9xA==
 
 qrcode@^1.5.0:
   version "1.5.4"
@@ -4459,6 +4677,11 @@ semver@^7.3.4, semver@^7.5.4, semver@^7.6.0, semver@^7.7.3:
   resolved "https://registry.yarnpkg.com/semver/-/semver-7.7.4.tgz#28464e36060e991fa7a11d0279d2d3f3b57a7e8a"
   integrity sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==
 
+semver@^7.6.2, semver@^7.6.3:
+  version "7.8.1"
+  resolved "https://registry.yarnpkg.com/semver/-/semver-7.8.1.tgz#bf4970b5e70fda0686363cc18bfe8805d5ed957e"
+  integrity sha512-rkVq3IXh+4FDGch+KwzX3aV9W3kO54GyEgpvBzSyctDA6Xtd7RJQV1xmXbeQp5v7+VzLOfVqiutSE6GICgPFvg==
+
 set-blocking@^2.0.0:
   version "2.0.0"
   resolved "https://registry.yarnpkg.com/set-blocking/-/set-blocking-2.0.0.tgz#045f9782d011ae9a6803ddd382b24392b3d890f7"
@@ -4742,7 +4965,7 @@ ts-interface-checker@^0.1.9:
   resolved "https://registry.yarnpkg.com/ts-interface-checker/-/ts-interface-checker-0.1.13.tgz#784fd3d679722bc103b1b4b8030bcddb5db2a699"
   integrity sha512-Y/arvbn+rrz3JCKl9C4kVNfTfSm2/mEp5FSz5EsZSANGPSlQrpRI5M4PKF+mJnE52jOO90PnPSc3Ur3bTQw0gA==
 
-tslib@^2.1.0, tslib@^2.3.1:
+tslib@^2.1.0, tslib@^2.3.1, tslib@^2.8.1:
   version "2.8.1"
   resolved "https://registry.yarnpkg.com/tslib/-/tslib-2.8.1.tgz#612efe4ed235d567e8aba5f2a5fab70280ade83f"
   integrity sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==
@@ -4876,6 +5099,20 @@ varint@^6.0.0:
   resolved "https://registry.yarnpkg.com/varint/-/varint-6.0.0.tgz#9881eb0ce8feaea6512439d19ddf84bf551661d0"
   integrity sha512-cXEIW6cfr15lFv563k4GuVuW/fiwjknytD37jIOLSdSWuOI6WnO/oKwmP2FQTU2l01LP8/M5TSAJpzUaGe3uWg==
 
+viem@^2.21.8, viem@^2.38.0:
+  version "2.50.4"
+  resolved "https://registry.yarnpkg.com/viem/-/viem-2.50.4.tgz#2fe61b1667c924234f31a1aa181957ac07adb1ee"
+  integrity sha512-rf98F4s3Vlb+uJZEKfay3IbBw3CNCbVtx5Y3UIljlO2tSX420g/J0WQSYsjzBSasUFgxgsXabji14O9kGbiqgg==
+  dependencies:
+    "@noble/curves" "1.9.1"
+    "@noble/hashes" "1.8.0"
+    "@scure/bip32" "1.7.0"
+    "@scure/bip39" "1.6.0"
+    abitype "1.2.3"
+    isows "1.0.7"
+    ox "0.14.22"
+    ws "8.20.1"
+
 viem@^2.46.3:
   version "2.47.1"
   resolved "https://registry.yarnpkg.com/viem/-/viem-2.47.1.tgz#3883790d558f4c057aa5d9d109b6ea3c8a8d3e31"
@@ -5001,6 +5238,11 @@ ws@8.18.3:
   version "8.18.3"
   resolved "https://registry.yarnpkg.com/ws/-/ws-8.18.3.tgz#b56b88abffde62791c639170400c93dcb0c95472"
   integrity sha512-PEIGCY5tSlUt50cqyMXfCzX+oOPqN0vuGqWzbcJ2xvnkzkq46oOpz7dQaTDBdfICb4N14+GARUDw2XV2N4tvzg==
+
+ws@8.20.1:
+  version "8.20.1"
+  resolved "https://registry.yarnpkg.com/ws/-/ws-8.20.1.tgz#91a9ae2b312ccf98e0a85ec499b48cef45ab0ddb"
+  integrity sha512-It4dO0K5v//JtTXuPkfEOaI3uUN87iYPnqo/ZzqCoG3g8uhA66QUMs/SrM0YK7/NAu+r4LMh/9dq2A7k+rHs+w==
 
 y18n@^4.0.0:
   version "4.0.3"

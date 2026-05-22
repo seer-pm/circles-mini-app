@@ -1,5 +1,5 @@
 {
-  "name": "prediction-market-starter",
+  "name": "seer-circles-mini-app",
   "license": "MIT",
   "private": true,
   "version": "0.0.0",
@@ -11,8 +11,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@seer-pm/react": "^0.0.11",
-    "@seer-pm/sdk": "^0.0.13",
+    "@aboutcircles/miniapp-sdk": "^0.1.32",
+    "@aboutcircles/sdk": "^0.1.32",
+    "@seer-pm/react": "^0.0.12",
+    "@seer-pm/sdk": "^0.0.14",
     "@tanstack/react-query": "^5.90.21",
     "buffer": "^6.0.3",
     "clsx": "^2.1.1",
@@ -48,5 +50,8 @@
     "vite": "^5.4.10",
     "vite-plugin-checker": "^0.12.0"
   },
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e",
+  "engines": {
+    "node": ">=22"
+  }
 }

@@ -72,9 +72,8 @@ export const toastify: NotifierFn = async (execute, config) => {
     toastSuccess({ title: config?.txSuccess?.title || "Transaction sent!", subtitle: config?.txSent?.subtitle });
 
     return { status: true, data: result };
-    // biome-ignore lint/suspicious/noExplicitAny:
-  } catch (error: any) {
-    toastError({ title: error.reason ?? error.shortMessage ?? error.body?.description ?? error.message });
+  } catch (error: unknown) {
+    toastError({ title: getErrorMessage(error) });
 
     return { status: false, error };
   }
@@ -126,8 +125,7 @@ export const toastifyTx: TxNotifierFn = async (contractWrite, config) => {
     });
 
     return { status: true, receipt: receipt };
-    // biome-ignore lint/suspicious/noExplicitAny:
-  } catch (error: any) {
+  } catch (error: unknown) {
     // timeout so we poll manually
     if (
       hash &&
@@ -151,7 +149,10 @@ export const toastifyTx: TxNotifierFn = async (contractWrite, config) => {
       options: toastConfig?.options,
     });
 
-    return { status: false, error };
+    return {
+      status: false,
+      error: error instanceof Error ? error : new Error(getErrorMessage(error)),
+    };
   }
 };
 
@@ -234,11 +235,20 @@ async function pollForTransactionReceipt(hash: `0x${string}`, maxAttempts = 7, i
   return null;
 }
 
-// biome-ignore lint/suspicious/noExplicitAny:
-function getErrorMessage(error: any): string {
+function getErrorMessage(error: unknown): string {
   if (error instanceof ConnectorNotConnectedError) {
     return "Please connect your wallet.";
   }
 
-  return error.shortMessage ?? error.message;
+  if (error && typeof error === "object") {
+    const e = error as {
+      reason?: string;
+      shortMessage?: string;
+      message?: string;
+      body?: { description?: string };
+    };
+    return e.reason ?? e.shortMessage ?? e.body?.description ?? e.message ?? "Unknown error";
+  }
+
+  return "Unknown error";
 }
