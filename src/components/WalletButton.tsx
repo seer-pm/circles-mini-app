@@ -18,7 +18,7 @@ function CirclesEmbeddedWalletButton(): React.ReactElement {
   const { address: wagmiAddress } = useConnection();
   const address = wagmiAddress ?? hostAddress ?? undefined;
   const { displayName } = useCirclesProfile(address);
-console.log(address);
+
   const label = address
     ? displayName ?? truncateAddress(address)
     : APP_CONFIG.openInCirclesLabel;
