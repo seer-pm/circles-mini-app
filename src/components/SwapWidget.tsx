@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useAccount, useSwitchChain } from 'wagmi';
-import { formatUnits, isAddressEqual, zeroAddress } from 'viem';
+import { formatUnits, isAddressEqual, parseUnits, zeroAddress } from 'viem';
 import type { Market, Token } from '@seer-pm/sdk';
 import {
   TradeType,
@@ -15,11 +15,28 @@ import {
   useQuoteTrade,
   useTokenBalance,
   useTokenInfo,
-  useTrade,
   useApproveTokens,
+  useCheck7702Support,
 } from '@seer-pm/react';
 import { toastify, toastifyTx } from '../lib/toastify';
+import { GCRC_AVATAR_ADDRESS } from '../config/circles';
+import { useGcrcBalance } from '../hooks/useGcrcBalance';
+import { useTradeWithGcrc } from '../hooks/useTradeWithGcrc';
+import { isMiniappMode } from '../lib/circlesMiniAppConnector';
 import { TokensDropdown } from './TokensDropdown';
+
+export type PayTokenKind = 'sgcrc' | 'gcrc';
+
+const GCRC_DECIMALS = 18;
+
+function buildGcrcPayToken(market: Market): Token {
+  return {
+    address: GCRC_AVATAR_ADDRESS,
+    chainId: market.chainId,
+    symbol: 'gCRC',
+    decimals: GCRC_DECIMALS,
+  };
+}
 
 export interface SwapWidgetProps {
   readonly market: Market;
@@ -105,8 +122,15 @@ export function SwapWidget({
   }, [account, connectedChainId, market.chainId, switchChain]);
 
   const [mode, setMode] = React.useState<'buy' | 'sell'>('buy');
+  const [payTokenKind, setPayTokenKind] = React.useState<PayTokenKind>('sgcrc');
   const [outcomeIndex, setOutcomeIndex] = React.useState(0);
   const [amount, setAmount] = React.useState('');
+
+  React.useEffect(() => {
+    if (mode === 'sell') {
+      setPayTokenKind('sgcrc');
+    }
+  }, [mode]);
 
   const outcomeTokens = React.useMemo(
     () => buildOutcomeTokens(market),
@@ -158,6 +182,35 @@ export function SwapWidget({
     parentCollateral
   );
 
+  const primaryCollateral = getActivePrimaryCollateral(market.chainId);
+  const canPayWithGcrc =
+    mode === 'buy' &&
+    !isChildMarket &&
+    primaryCollateral != null &&
+    isAddressEqual(
+      selectedCollateral.address,
+      primaryCollateral.address
+    );
+
+  React.useEffect(() => {
+    if (!canPayWithGcrc) {
+      setPayTokenKind('sgcrc');
+    }
+  }, [canPayWithGcrc]);
+
+  const payWithGcrc = canPayWithGcrc && payTokenKind === 'gcrc';
+  const gcrcPayToken = React.useMemo(
+    () => buildGcrcPayToken(market),
+    [market]
+  );
+
+  const { gcrcBalance, error: gcrcBalanceError } = useGcrcBalance(
+    market.chainId
+  );
+
+  const supports7702 =
+    useCheck7702Support(true) || isMiniappMode();
+
   const amountForQuote =
     isAddressEqual(
       selectedCollateral.address,
@@ -168,11 +221,21 @@ export function SwapWidget({
 
   const sellToken = mode === 'buy' ? selectedCollateral : outcomeToken;
 
-  const { data: balance = 0n } = useTokenBalance(
+  const { data: sgcrcBalance = 0n } = useTokenBalance(
     account,
-    sellToken?.address,
+    selectedCollateral?.address,
     market.chainId
   );
+
+  const gcrcWrapAmount = React.useMemo(() => {
+    if (!payWithGcrc || !debouncedAmount) return undefined;
+    try {
+      const parsed = parseUnits(debouncedAmount, GCRC_DECIMALS);
+      return parsed > 0n ? parsed : undefined;
+    } catch {
+      return undefined;
+    }
+  }, [payWithGcrc, debouncedAmount]);
 
   const {
     data: quoteData,
@@ -194,8 +257,25 @@ export function SwapWidget({
     ? getMaximumAmountIn(quoteData.trade)
     : 0n;
 
-  const insufficientBalance =
-    !!quoteData?.trade && requiredAmount > 0n && balance < requiredAmount;
+  const insufficientBalance = React.useMemo(() => {
+    if (mode === 'buy' && payWithGcrc) {
+      if (!gcrcWrapAmount || gcrcWrapAmount <= 0n) return false;
+      return gcrcBalance != null && gcrcWrapAmount > gcrcBalance;
+    }
+    return (
+      !!quoteData?.trade &&
+      requiredAmount > 0n &&
+      sgcrcBalance < requiredAmount
+    );
+  }, [
+    mode,
+    payWithGcrc,
+    gcrcWrapAmount,
+    gcrcBalance,
+    quoteData?.trade,
+    requiredAmount,
+    sgcrcBalance,
+  ]);
 
   const isSeerCreditsCollateral = selectedCollateral
     ? isSeerCredits(market.chainId, selectedCollateral.address)
@@ -203,17 +283,19 @@ export function SwapWidget({
 
   const approveTokensMutation = useApproveTokens(toastifyTx);
 
-  const { tradeTokens, approvals: { data: missingApprovals = [], isLoading: isApprovalLoading } } = useTrade(
+  const { tradeTokens, approvals: { data: missingApprovals = [], isLoading: isApprovalLoading } } = useTradeWithGcrc({
     account,
-    quoteData?.trade,
-    isSeerCreditsCollateral,
-    () => {
+    trade: quoteData?.trade,
+    isSeerCredits: isSeerCreditsCollateral,
+    onSuccess: () => {
       setAmount('');
     },
-    true,
-    toastify,
-    toastifyTx
-  );
+    supports7702,
+    orderNotifier: toastify,
+    txNotifier: toastifyTx,
+    payWithGcrc,
+    gcrcWrapAmount,
+  });
 
   const needsTokenApproval =
   !isSeerCreditsCollateral && missingApprovals.length > 0;
@@ -233,7 +315,11 @@ export function SwapWidget({
   const selectedOutcomeToken = outcomeToken;
 
   const payToken =
-    mode === 'buy' ? selectedCollateral : selectedOutcomeToken;
+    mode === 'buy'
+      ? payWithGcrc
+        ? gcrcPayToken
+        : selectedCollateral
+      : selectedOutcomeToken;
 
   const receiveToken =
     mode === 'buy' ? selectedOutcomeToken : selectedCollateral;
@@ -245,11 +331,17 @@ export function SwapWidget({
   );
 
   const payBalanceRaw =
-    mode === 'buy' ? balance : outcomeShares;
+    mode === 'buy'
+      ? payWithGcrc
+        ? (gcrcBalance ?? 0n)
+        : sgcrcBalance
+      : outcomeShares;
 
   const payDecimals =
     mode === 'buy'
-      ? selectedCollateral?.decimals ?? 18
+      ? payWithGcrc
+        ? GCRC_DECIMALS
+        : (selectedCollateral?.decimals ?? 18)
       : WRAPPED_OUTCOME_TOKEN_DECIMALS;
 
   const payBalanceHuman = Number(formatUnits(payBalanceRaw, payDecimals));
@@ -267,15 +359,13 @@ export function SwapWidget({
   const payBalance =
     mode === 'buy'
       ? account
-        ? Number(
-            formatUnits(
-              balance,
-              selectedCollateral?.decimals ?? 18
-            )
-          ).toLocaleString(undefined, {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2,
-          })
+        ? Number(formatUnits(payBalanceRaw, payDecimals)).toLocaleString(
+            undefined,
+            {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            }
+          )
         : '0.00'
       : account
       ? Number(
@@ -305,7 +395,7 @@ export function SwapWidget({
       : account
       ? Number(
           formatUnits(
-            balance,
+            sgcrcBalance,
             selectedCollateral?.decimals ?? 18
           )
         ).toLocaleString(undefined, {
@@ -350,7 +440,11 @@ export function SwapWidget({
 
   const payTokenOptions =
     mode === 'buy'
-      ? [payToken].filter((t): t is Token => Boolean(t))
+      ? canPayWithGcrc
+        ? [gcrcPayToken, selectedCollateral].filter((t): t is Token =>
+            Boolean(t)
+          )
+        : [selectedCollateral].filter((t): t is Token => Boolean(t))
       : outcomeOptions;
 
   const receiveTokenOptions =
@@ -360,7 +454,14 @@ export function SwapWidget({
 
   const handleSelectPayToken = React.useCallback(
     (token: Token) => {
-      if (mode === 'buy') return;
+      if (mode === 'buy') {
+        if (isAddressEqual(token.address, GCRC_AVATAR_ADDRESS)) {
+          setPayTokenKind('gcrc');
+        } else {
+          setPayTokenKind('sgcrc');
+        }
+        return;
+      }
       setOutcomeIndex(mapTokenToIndex(token));
     },
     [mode, mapTokenToIndex]
@@ -399,7 +500,11 @@ export function SwapWidget({
     [switchChain, market.chainId]
   );
 
-  const sellTokenSymbol = sellToken?.symbol ?? undefined;
+  const sellTokenSymbol = payWithGcrc
+    ? 'gCRC'
+    : (sellToken?.symbol ?? undefined);
+
+  const collateralSymbol = selectedCollateral?.symbol ?? 's-gCRC';
 
   const onFormSubmit = React.useCallback(
     async (e: React.FormEvent) => {
@@ -476,6 +581,20 @@ export function SwapWidget({
             </p>
           </div>
         )}
+        {payWithGcrc && gcrcBalanceError && !isDisabled && (
+          <div className="mb-4 bg-amber-50 border border-amber-300 px-4 py-3">
+            <p className="text-[11px] font-mono text-amber-900">
+              {gcrcBalanceError}
+            </p>
+          </div>
+        )}
+        {payWithGcrc && isMiniappMode() && !isDisabled && (
+          <div className="mb-4 bg-bg-off-white border border-border-muted px-4 py-3">
+            <p className="text-[11px] font-mono text-text-secondary">
+              Wrap and swap run as separate on-chain steps. If the swap fails after wrapping, you will hold {collateralSymbol} in your wallet.
+            </p>
+          </div>
+        )}
         <form className="space-y-6" onSubmit={onFormSubmit}>
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
@@ -519,6 +638,11 @@ export function SwapWidget({
                   )}
                 </div>
               </div>
+              {payWithGcrc && Number(debouncedAmount) > 0 && (
+                <p className="text-[11px] font-mono text-text-secondary">
+                  Wrap {debouncedAmount} gCRC → ~{debouncedAmount} {collateralSymbol}, then swap to outcome shares
+                </p>
+              )}
             </div>
             <div className="flex flex-col gap-2">
               <div className="flex justify-between items-end">
@@ -553,6 +677,11 @@ export function SwapWidget({
                   )}
                 </div>
               </div>
+              {mode === 'sell' && !isChildMarket && (
+                <p className="text-[11px] font-mono text-text-secondary">
+                  You receive {collateralSymbol}. Convert to gCRC via Convert CRC in the menu.
+                </p>
+              )}
             </div>
           </div>
           {quoteError && Number(amount) > 0 && (

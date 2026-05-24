@@ -1,12 +1,10 @@
 import * as React from 'react';
 import { Sdk } from '@aboutcircles/sdk';
-import type { TokenBalance } from '@aboutcircles/sdk-types';
+import { useQueryClient } from '@tanstack/react-query';
 import { readContract } from '@wagmi/core';
 import { useAccount, useSwitchChain } from 'wagmi';
-import { erc20Abi, formatUnits, parseAbi, parseUnits } from 'viem';
+import { erc20Abi, formatUnits, parseUnits } from 'viem';
 import {
-  CIRCLES_HUB_V2_ADDRESS,
-  GCRC_ERC1155_TOKEN_ID,
   GCRC_AVATAR_ADDRESS,
   getSgCrcCollateral,
 } from '../config/circles';
@@ -15,26 +13,11 @@ import { createWagmiCirclesRunner } from '../lib/wagmiCirclesRunner';
 import { wagmiConfig } from '../config/wagmi';
 import { toastError, toastInfo, toastSuccess } from '../lib/toastify';
 import { useCirclesWalletAddress } from './useCirclesWallet';
+import { invalidateGcrcBalances, useGcrcBalance } from './useGcrcBalance';
 
 const CRC_DECIMALS = 18;
 
 export type ConvertDirection = 'wrap' | 'unwrap';
-
-function normalizeAddress(addr: string): string {
-  return addr.toLowerCase();
-}
-
-/** Unwrapped gCRC (ERC-1155) from circles_getTokenBalances — uses attoCircles, not `balance`. */
-function findGcrcBalance(balances: TokenBalance[]): bigint {
-  const target = normalizeAddress(GCRC_AVATAR_ADDRESS);
-  const entry = balances.find(
-    (b) =>
-      (normalizeAddress(b.tokenAddress) === target ||
-        normalizeAddress(b.tokenId) === target) &&
-      !b.isWrapped
-  );
-  return entry?.attoCircles ?? 0n;
-}
 
 function resolveConnectedAddress(
   wagmiAddress: string | undefined,
@@ -43,21 +26,8 @@ function resolveConnectedAddress(
   return wagmiAddress ?? hostAddress ?? undefined;
 }
 
-const hubBalanceOfAbi = parseAbi([
-  'function balanceOf(address account, uint256 id) view returns (uint256)',
-]);
-
-async function fetchGcrcBalanceFromHub(holder: `0x${string}`): Promise<bigint> {
-  return readContract(wagmiConfig, {
-    address: CIRCLES_HUB_V2_ADDRESS,
-    abi: hubBalanceOfAbi,
-    functionName: 'balanceOf',
-    args: [holder, GCRC_ERC1155_TOKEN_ID],
-    chainId: DEFAULT_MARKET_CHAIN_ID,
-  });
-}
-
 export function useGcrcConvert() {
+  const queryClient = useQueryClient();
   const collateral = React.useMemo(() => getSgCrcCollateral(), []);
   const hostAddress = useCirclesWalletAddress();
   const { address: wagmiAddress, chainId, isConnected } = useAccount();
@@ -67,57 +37,49 @@ export function useGcrcConvert() {
   const isWrongChain =
     isConnected && chainId != null && chainId !== DEFAULT_MARKET_CHAIN_ID;
 
-  const [gcrcBalance, setGcrcBalance] = React.useState<bigint | undefined>();
+  const {
+    gcrcBalance,
+    isLoading: isLoadingGcrc,
+    error: gcrcBalanceError,
+    refetch: refetchGcrc,
+    isConnected: gcrcHookConnected,
+  } = useGcrcBalance();
+
   const [sgcrcBalance, setSgcrcBalance] = React.useState<bigint | undefined>();
-  const [isLoadingBalances, setIsLoadingBalances] = React.useState(false);
+  const [isLoadingSg, setIsLoadingSg] = React.useState(false);
   const [avatarError, setAvatarError] = React.useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
 
-  const fetchBalances = React.useCallback(async () => {
+  const fetchSgBalance = React.useCallback(async () => {
     if (!address || isWrongChain) {
-      setGcrcBalance(undefined);
       setSgcrcBalance(undefined);
-      setAvatarError(null);
       return;
     }
 
-    setIsLoadingBalances(true);
-    setAvatarError(null);
-
+    setIsLoadingSg(true);
     try {
-      const sdk = new Sdk();
-      const [sgBalance, tokenBalances] = await Promise.all([
-        readContract(wagmiConfig, {
-          address: collateral.address,
-          abi: erc20Abi,
-          functionName: 'balanceOf',
-          args: [address as `0x${string}`],
-          chainId: DEFAULT_MARKET_CHAIN_ID,
-        }) as Promise<bigint>,
-        sdk.data.getBalances(address as `0x${string}`),
-      ]);
-
+      const sgBalance = await readContract(wagmiConfig, {
+        address: collateral.address,
+        abi: erc20Abi,
+        functionName: 'balanceOf',
+        args: [address as `0x${string}`],
+        chainId: DEFAULT_MARKET_CHAIN_ID,
+      });
       setSgcrcBalance(sgBalance);
-
-      let gcrc = findGcrcBalance(tokenBalances);
-      if (gcrc === 0n) {
-        gcrc = await fetchGcrcBalanceFromHub(address as `0x${string}`);
-      }
-      setGcrcBalance(gcrc);
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : 'Failed to load balances';
-      setAvatarError(message);
-      setGcrcBalance(undefined);
+    } catch {
       setSgcrcBalance(undefined);
     } finally {
-      setIsLoadingBalances(false);
+      setIsLoadingSg(false);
     }
   }, [address, collateral.address, isWrongChain]);
 
   React.useEffect(() => {
-    void fetchBalances();
-  }, [fetchBalances]);
+    void fetchSgBalance();
+  }, [fetchSgBalance]);
+
+  const fetchBalances = React.useCallback(async () => {
+    await Promise.all([refetchGcrc(), fetchSgBalance()]);
+  }, [refetchGcrc, fetchSgBalance]);
 
   const switchToGnosis = React.useCallback(() => {
     switchChain({ chainId: DEFAULT_MARKET_CHAIN_ID });
@@ -176,7 +138,15 @@ export function useGcrcConvert() {
         toastSuccess({
           title: isWrap ? 'Wrapped to s-gCRC' : 'Unwrapped to gCRC',
         });
-        await fetchBalances();
+        await Promise.all([
+          fetchBalances(),
+          invalidateGcrcBalances(
+            queryClient,
+            address,
+            DEFAULT_MARKET_CHAIN_ID
+          ),
+          queryClient.invalidateQueries({ queryKey: ['useTokenBalance'] }),
+        ]);
       } catch (err) {
         const message =
           err instanceof Error ? err.message : 'Transaction failed';
@@ -200,6 +170,7 @@ export function useGcrcConvert() {
       fetchBalances,
       gcrcBalance,
       isWrongChain,
+      queryClient,
       sgcrcBalance,
       switchToGnosis,
     ]
@@ -214,6 +185,9 @@ export function useGcrcConvert() {
       ? formatUnits(sgcrcBalance, collateral.decimals)
       : undefined;
 
+  const isLoadingBalances = isLoadingGcrc || isLoadingSg;
+  const balanceError = gcrcBalanceError ?? avatarError;
+
   return {
     collateral,
     gcrcBalance,
@@ -224,8 +198,8 @@ export function useGcrcConvert() {
     isSubmitting,
     isWrongChain,
     isSwitchPending,
-    isConnected: Boolean(address),
-    avatarError,
+    isConnected: gcrcHookConnected,
+    avatarError: balanceError,
     switchToGnosis,
     execute,
     refetchBalances: fetchBalances,
